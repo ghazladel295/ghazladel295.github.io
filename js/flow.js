@@ -38,7 +38,7 @@ const go = d => { aim = Math.round(aim) + d; ui(); window.sfx && sfx('swoosh'); 
 window.flowRect = () => { const c = cards[cur()]; if (!c) return null; const v = new THREE.Vector3(-c.w / 2, c.h / 2, c.position.z).project(cam), b = box.getBoundingClientRect(), x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H; return { left: b.left + x, top: b.top + y, width: W - 2 * x, height: H - 2 * y }; };
 window.flowTo = i => { if (i >= n) return; let d = near(i) ; aim = Math.round(pos + d); ui(); };
 $('#dash').innerHTML = '<i></i>'.repeat(n); $('#pv').onclick = () => go(-1); $('#nx').onclick = () => go(1); $('#openp').onclick = () => openProject(cur());
-let s = null; box.addEventListener('pointerdown', e => { s = { x: e.clientX, a: aim, m: 0, t: performance.now() }; });
+let s = null; box.addEventListener('pointerdown', e => { if (!R) return; s = { x: e.clientX, a: aim, m: 0, t: performance.now() }; });
 addEventListener('pointermove', e => { if (!s) return; const d = e.clientX - s.x; if (Math.abs(d) > 6) s.m = 1; if (s.m) aim = s.a - d / (mob ? W * .62 : W * .36); });
 addEventListener('pointerup', e => { if (!s) return; const d = e.clientX - s.x, q = Math.abs(d) / (performance.now() - s.t); if (s.m) { aim = q > .45 ? s.a - Math.sign(d) * Math.max(1, Math.round(Math.abs(s.a - aim))) : Math.round(aim); ui(); } else if (box.contains(e.target)) { const r = flowRect(); if (r && e.clientX < r.left) go(-1); else if (r && e.clientX > r.left + r.width) go(1); else openProject(cur()); } s = null; });
 addEventListener('pointercancel', () => { if (s) { aim = Math.round(aim); s = null; ui(); } });
@@ -49,5 +49,9 @@ if (R) document.fonts.ready.then(() => Promise.all(['800 60px Po', '30px Sg', '2
     vertexShader: 'uniform float b;varying vec2 u;void main(){u=uv;vec3 p=position;float R=3.4/max(b,.001),a=p.x/R;p.x=R*sin(a);p.z=R*(1.-cos(a));gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
     fragmentShader: 'uniform sampler2D t;uniform float l,o;varying vec2 u;void main(){vec4 c=texture2D(t,u);gl_FragColor=vec4(c.rgb*l,c.a*o);}' })); scene.add(c); return c; });
   size(); addEventListener('resize', size); ui(); new IntersectionObserver(e => { const w = vis; vis = e[0].isIntersecting; if (vis && !w) requestAnimationFrame(tick); }, { rootMargin: '100px' }).observe(box);
-}); else ui();
+}); else {   // no 3D on this device: a plain swipe row
+  box.innerHTML = SEL.map((p, i) => `<button data-i="${i}"><img src="img/${p.img[0]}${p.video ? '' : '_s'}.webp" alt="" loading="lazy"><b>${p.title}</b><span>${p.line}</span></button>`).join(''); box.classList.add('row2');
+  const bs = [...box.children], step = d => box.scrollBy({ left: d * (bs[0].offsetWidth + 14), behavior: 'smooth' }); bs.forEach((b, i) => b.addEventListener('click', () => openProject(i))); $('#pv').onclick = () => step(-1); $('#nx').onclick = () => step(1);
+  box.addEventListener('scroll', () => { const i = clamp(Math.round(box.scrollLeft / (bs[0].offsetWidth + 14)), 0, n - 1); $('#cnt').innerHTML = `<b>${String(i + 1).padStart(2, 0)}</b> / ${n}`; [...$('#dash').children].forEach((d, k) => d.classList.toggle('on', k === i)); }, { passive: true }); $('#cnt').innerHTML = `<b>01</b> / ${n}`; $('#dash').firstChild.classList.add('on'); window.flowTo = () => { }; window.flowRect = () => null;
+}
 }

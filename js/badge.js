@@ -61,4 +61,8 @@ cv.addEventListener('pointermove', e => { if (!card) return; const p = at(e); if
 const rel = e => { if (!hold) return; hold = null; cv.style.cursor = ''; if (dn && !dn[2] && e.type === 'pointerup') { om += 15; Co.y -= .05; } window.sfx && sfx('swoosh'); }; cv.addEventListener('pointerup', rel); cv.addEventListener('pointercancel', rel); cv.addEventListener('pointerleave', () => { px = 0; });
 const im = new Image, got = new Promise(r => { im.onload = () => r(im); im.onerror = () => r(null); }); im.src = PHOTO;
 if (R) Promise.all([got, ...['800 80px Po', '500 40px Sg', '30px Sm'].map(f => document.fonts.load(f))]).then(([p]) => { build(p); addEventListener('resize', size); new IntersectionObserver(e => { const w = vis; vis = e[0].isIntersecting; if (vis && !w) { last = performance.now(); requestAnimationFrame(tick); } }).observe(sec); });
+else {   // no 3D on this device: the same card in plain CSS, tap to drop it again
+  const el = document.createElement('div'); el.className = 'badge2'; el.innerHTML = `<i></i><div><small><span>Portfolio</span><span>2026</span></small><img src="${PHOTO}" alt="Ghazl Adel"><p><b>Ghazl Adel</b>Motion Designer, Graphic Designer and Video Editor</p></div>`; cv.replaceWith(el); el.onclick = () => { el.style.animation = 'none'; el.offsetWidth; el.style.animation = ''; };
+  $('#home .ir').textContent = 'Tap the card';
+}
 }

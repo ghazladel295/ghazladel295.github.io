@@ -79,7 +79,7 @@ drag.addEventListener('pointermove', e => { if (!d0) return; scale = clamp(d0[1]
 const up = () => { if (!d0) return; d0 = 0; frame.classList.remove('drag'); drag.lastElementChild.textContent = 'Drag me'; sign.style.transitionDuration = ''; }; drag.addEventListener('pointerup', up); drag.addEventListener('pointercancel', up);
 drag.addEventListener('keydown', e => { const s = { ArrowLeft: -.05, ArrowRight: .05 }[e.key]; if (s) { scale = clamp(scale + s, .5, 1.1); lay(); } });
 Promise.all([document.fonts.load('800 80px Po'), document.fonts.load('80px Sc')]).finally(() => {
-  if (R) { build(); addEventListener('resize', size); } else { frame.style.cssText += 'width:80vw;height:27vw'; $('#hero .sr').className = 'flat'; }
+  if (R) { build(); addEventListener('resize', size); } else { frame.style.cssText += 'width:80vw;height:27vw'; const f = $('#hero .sr'); f.className = 'flat'; const fit = () => { fw = Math.min(hero.clientWidth * (innerWidth < 821 ? .9 : .77), hero.clientHeight * 1.75); W = hero.clientWidth; lay(); f.style.fontSize = fw * .205 + 'px'; }; fit(); addEventListener('resize', fit); }
   new IntersectionObserver(e => { const x = e[0]; if (x.intersectionRatio > .3) begin(); const was = vis; vis = x.isIntersecting && !!R; if (vis && !was) requestAnimationFrame(tick); }, { threshold: [0, .35] }).observe(hero);
 });
 }
