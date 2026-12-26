@@ -2,9 +2,9 @@
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], phone = innerWidth < 821;
 const F = [
-  { n: 'Teachers', c: ['Education'], t: 'History, chemistry and physics teachers, each one the hero of his own lesson.', b: 'linear-gradient(120deg,#8c0f1e,#3a0710 70%)', l: 'cols' },
+  { n: 'Teachers', c: ['Education'], t: 'History, biology, chemistry and physics teachers, each one the hero of his own lesson.', b: 'linear-gradient(120deg,#8c0f1e,#3a0710 70%)', l: 'cols' },
   { n: 'Travel', c: ['Travel'], t: 'Trips in Egypt and abroad, hotels, Nile cruises and honeymoons.', b: 'linear-gradient(120deg,#1d1415,#4a0d16)', l: 'rows' },
-  { n: 'Gym', c: ['Fitness'], t: 'Hard light, strong bodies and one short line on each poster.', b: 'linear-gradient(120deg,#e0182b,#75091a)', l: 'fan' },
+  { n: 'Gym', c: ['Fitness'], t: 'Hard light, heavy iron and one short line on each poster.', b: 'linear-gradient(120deg,#e0182b,#75091a)', l: 'fan' },
   { n: 'Food', c: ['Food'], t: 'Fried chicken, burgers, coffee and bakeries. You get hungry first, then you read.', b: 'linear-gradient(120deg,#2b0a0e,#8a1420)', l: 'cols' },
   { n: 'Clinics & property', c: ['Clinics', 'Real estate'], t: 'Dentists who sell precision and developers who sell a skyline.', b: 'linear-gradient(120deg,#221617,#0f0a0b)', l: 'fan' }];
 F.forEach(f => { const by = {}; ALL.filter(a => f.c.includes(a.cat)).forEach(a => (by[a.title] = by[a.title] || []).push(a)); f.s = []; let k = 1; while (k) { k = 0; for (const t in by) if (by[t].length) { f.s.push(by[t].shift()); k = 1; } } });
@@ -18,7 +18,7 @@ $('#jump').innerHTML = F.map((f, i) => `<li><button data-j="${i}">${f.n}</button
 const all = $('#all'); let back; $$('[data-all]').forEach(b => b.onclick = () => { back = b; const f = F[b.dataset.all]; $('#ah').innerHTML = f.n.replace('&', '&amp;') + '<b>.</b>'; $('#an').textContent = f.s.length + ' designs'; $('#wall').innerHTML = f.s.map((a, i) => { const w = a.i === 'era1' || a.i === 'era2'; return `<button data-k="${i}" aria-label="${a.title}"><img src="img/${a.i}_s.webp" alt="${a.title} design" width="${w ? 720 : 480}" height="${w ? 405 : 600}" loading="lazy"></button>`; }).join(''); $$('#wall button').forEach(x => x.onclick = () => lightbox(f.s, +x.dataset.k)); all.hidden = false; all.scrollTop = 0; document.body.style.overflow = 'hidden'; $('#ac').focus({ preventScroll: true }); });
 $('#ac').onclick = () => { all.hidden = true; document.body.style.overflow = ''; back && back.focus({ preventScroll: true }); };
 /* videos: add an entry with a video in data.js and it shows up here */
-const VO = ['mercedes', 'wall', 'hosny', 'oldreal', 'mothers', 'tayron', 'ittaqi', 'channel', 'insomnia', 'news'], VS = PROJECTS.map((p, i) => ({ p, i })).filter(x => x.p.video).sort((a, b) => (VO.indexOf(a.p.id) + 99) % 99 - (VO.indexOf(b.p.id) + 99) % 99), st = $('#stage'), n = VS.length; let cur = 0, on = false;
+const VO = ['mercedes', 'brick', 'okardia', 'lenor', 'think', 'wall', 'hosny', 'oldreal', 'mothers', 'tayron', 'ittaqi', 'channel', 'insomnia', 'news'], VS = PROJECTS.map((p, i) => ({ p, i })).filter(x => x.p.video).sort((a, b) => (VO.indexOf(a.p.id) + 99) % 99 - (VO.indexOf(b.p.id) + 99) % 99), st = $('#stage'), n = VS.length; let cur = 0, on = false;
 st.innerHTML = VS.map(v => `<button class="${v.p.wide ? 'wide' : ''}" aria-label="${v.p.title}">${`<video src="${v.p.prev || v.p.video}" poster="img/${v.p.img[0]}.webp" muted loop playsinline preload="none"></video>`}</button>`).join(''); const vb = [...st.children];
 /* every video again as a playing wall */
 $('#vwall').innerHTML = VS.map((v, i) => `<${v.p.link ? `a href="${v.p.link}" target="_blank" rel="noopener"` : 'button'} data-i="${i}" aria-label="Watch ${v.p.title}"><video src="${v.p.prev || v.p.video}" poster="img/${v.p.img[0]}.webp" muted loop playsinline preload="none"></video><i>▶</i><span>${v.p.title}</span></${v.p.link ? 'a' : 'button'}>`).join('');
